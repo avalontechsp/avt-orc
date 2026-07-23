@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   BASE THEME
+========================= */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply font-sans antialiased bg-black text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* =========================
+   COMPONENTS
+========================= */
+@layer components {
+
+  /* =========================
+     INPUTS
+  ========================= */
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-black/50 border border-zinc-800 rounded-full text-sm text-zinc-100 placeholder-zinc-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700/40;
+  }
+
+  .input-field-rect {
+    @apply w-full px-4 py-2.5 bg-black/50 border border-zinc-800 rounded-xl text-sm text-zinc-100 placeholder-zinc-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700/40;
+  }
+
+  /* =========================
+     BUTTONS
+  ========================= */
+
+  .btn-primary {
+  @apply
+    px-4 py-2
+    bg-transparent
+    text-white
+    font-medium
+    rounded-full
+    border border-red-700/60
+    transition-all duration-200
+    hover:bg-red-950/40
+    hover:text-white
+    hover:border-red-700/60
+    active:scale-[0.97]
+    text-sm;
+  }
+
+  .btn-ghost {
+  @apply
+    px-4 py-2
+    bg-transparent
+    text-zinc-400
+    font-medium
+    rounded-full
+    border border-zinc-800/80
+    transition-all duration-200
+    hover:bg-zinc-950
+    hover:text-white
+    hover:border-zinc-700
+    active:scale-[0.97]
+    text-sm;
+}
+
+.btn-secondary {
+  @apply
+    px-4 py-2
+    bg-transparent
+    text-zinc-300
+    font-medium
+    rounded-full
+    border border-zinc-800/80
+    transition-all duration-200
+    hover:bg-zinc-950
+    hover:text-white
+    hover:border-zinc-700
+    active:scale-[0.97]
+    text-sm;
+}
+
+.btn-danger {
+  @apply
+    px-4 py-2
+    bg-transparent
+    text-red-500
+    font-medium
+    rounded-full
+    border border-red-900/50
+    transition-all duration-200
+    hover:bg-red-950/30
+    hover:text-red-400
+    hover:border-red-700/70
+    active:scale-[0.97]
+    text-sm;
+}
+
+.btn-icon {
+  @apply
+    p-2
+    rounded-full
+    bg-transparent
+    border border-zinc-800/70
+    text-zinc-500
+    transition-all duration-200
+    hover:bg-zinc-950
+    hover:text-white
+    hover:border-zinc-700
+    active:scale-[0.95];
+}
+
+.btn-icon-danger {
+  @apply
+    p-2
+    rounded-full
+    bg-transparent
+    border border-red-900/40
+    text-red-500/70
+    transition-all duration-200
+    hover:bg-red-950/30
+    hover:text-red-400
+    hover:border-red-700/70
+    active:scale-[0.95];
+}
+
+  /* =========================
+     CARD
+  ========================= */
+
+  .card {
+    @apply bg-zinc-950/70 border border-zinc-800/70 rounded-2xl backdrop-blur-sm;
+  }
+
+  /* =========================
+     SELECT
+  ========================= */
+
+  select.input-field,
+  select.input-field-rect {
+    @apply appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%239ca3af%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.5%205.5l3.5%204%203.5-4%22%20stroke%3D%22%239ca3af%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_12px_center] pr-10;
+  }
+}
+
+/* =========================
+   INPUT FIXES
+========================= */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* =========================
+   DATE PICKER
+========================= */
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-right {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes toast-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.animate-fade-in { animation: fade-in 0.2s ease-out; }
+.animate-slide-up { animation: slide-up 0.25s ease-out; }
+.animate-slide-right { animation: slide-right 0.25s ease-out; }
+.animate-toast-in { animation: toast-in 0.3s ease-out; }
+.animate-pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+
+/* =========================
+   CUSTOM SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(24, 24, 27, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(63, 63, 70, 0.6);
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 82, 91, 0.8);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(63, 63, 70, 0.4);
+  border-radius: 2px;
+}
+
+/* =========================
+   SELECT DROPDOWN STYLING
+========================= */
+
+select.input-field,
+select.input-field-rect {
+  @apply appearance-none cursor-pointer bg-no-repeat bg-[position:right_12px_center] pr-10;
+  background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23ef4444%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22%20stroke%3D%22%23ef4444%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E');
+}
+
+select.input-field option,
+select.input-field-rect option {
+  @apply bg-zinc-950 text-zinc-100 py-2;
+}
+
+/* =========================
+   DROPDOWN WITH ICONS
+========================= */
+
+.select-with-icon {
+  position: relative;
+}
+
+.select-with-icon .select-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  @apply text-zinc-500;
+}
+
+.select-with-icon select {
+  @apply pl-10;
+}
