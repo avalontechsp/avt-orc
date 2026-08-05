@@ -116,22 +116,9 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
 
   return (
     <div
-  className="
-    fixed
-    inset-y-0
-    left-0
-    right-0
-    lg:left-60
-    z-[60]
-    flex
-    items-start
-    justify-center
-    pt-[15vh]
-    bg-black/80
-    backdrop-blur-md
-  "
-  onClick={onClose}
->
+      className="fixed inset-0 z-[80] flex items-start justify-center pt-[12vh] bg-black/70 backdrop-blur-md animate-fade-in px-4"
+      onClick={onClose}
+    >
       <div
         className="
           w-full max-w-lg
@@ -222,17 +209,6 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
             Digite para buscar...
           </div>
         )}
-
-        {/* ANIMATION */}
-        <style>{`
-          @keyframes fade-in {
-            from { transform: scale(0.97); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-          }
-          .animate-fade-in {
-            animation: fade-in 0.15s ease-out;
-          }
-        `}</style>
       </div>
     </div>
   );
